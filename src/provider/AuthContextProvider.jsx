@@ -1,65 +1,98 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { createContext, useContext, useState, useEffect } from 'react';
+import { authAPI, accountAPI } from '../services/api';
+import { STORAGE_KEYS, getData, initializeStorage } from '../utils/storage';
 
 const AuthContext = createContext(undefined);
 
-// Simulated auth service (replace with real API in production)
-const authService = {
-  login: async (email, password) => {
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    if (email === "admin@test.com" && password === "password") {
-      return { id: 1, name: "Admin User", email, role: "admin" };
-    }
-    if (email === "user@test.com" && password === "password") {
-      return { id: 2, name: "Regular User", email, role: "user" };
-    }
-    throw new Error("Invalid email or password");
-  },
-  logout: async () => {
-    await new Promise((resolve) => setTimeout(resolve, 500));
-  },
-};
-
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
+  const [account, setAccount] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Check for stored session on mount
+  // Initialize storage and check for existing session on mount
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-    setLoading(false);
+    initializeStorage();
+    checkAuth();
   }, []);
 
+  const checkAuth = async () => {
+    try {
+      const token = getData(STORAGE_KEYS.AUTH_TOKEN);
+      const userId = getData(STORAGE_KEYS.CURRENT_USER);
+
+      if (token && userId) {
+        const { user: userData, account: accountData } = await authAPI.getProfile();
+        setUser(userData);
+        setAccount(accountData);
+      }
+    } catch (error) {
+      console.error('Auth check failed:', error);
+      setUser(null);
+      setAccount(null);
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const login = async (email, password) => {
-    const userData = await authService.login(email, password);
+    const { user: userData, account: accountData } = await authAPI.login(email, password);
     setUser(userData);
-    localStorage.setItem("user", JSON.stringify(userData));
+    setAccount(accountData);
     return userData;
   };
 
+  const register = async (userData) => {
+    const result = await authAPI.register(userData);
+    return result;
+  };
+
   const logout = async () => {
-    await authService.logout();
+    await authAPI.logout();
     setUser(null);
-    localStorage.removeItem("user");
+    setAccount(null);
+  };
+
+  const updateProfile = async (updates) => {
+    const { user: updatedUser } = await authAPI.updateProfile(updates);
+    setUser(updatedUser);
+    return updatedUser;
+  };
+
+  const changePassword = async (currentPassword, newPassword) => {
+    return await authAPI.changePassword(currentPassword, newPassword);
+  };
+
+  const refreshBalance = async () => {
+    try {
+      const { balance, accountNumber } = await accountAPI.getBalance();
+      setAccount((prev) => ({ ...prev, balance, accountNumber }));
+      return balance;
+    } catch (error) {
+      console.error('Failed to refresh balance:', error);
+      throw error;
+    }
   };
 
   const value = {
     user,
+    account,
     isAuthenticated: !!user,
-    isAdmin: user?.role === "admin",
     loading,
     login,
+    register,
     logout,
+    updateProfile,
+    changePassword,
+    refreshBalance,
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
+
 export function useAuth() {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error("useAuth must be used within an AuthProvider");
+    throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
 }

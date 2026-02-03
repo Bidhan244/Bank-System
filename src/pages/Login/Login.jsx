@@ -1,10 +1,28 @@
-import React from 'react'
-import { Form, Input, Button, Alert, Typography } from 'antd';
+import { Form, Input, Button, Alert, Typography, Card } from 'antd';
 import { useForm, Controller } from 'react-hook-form';
+import { yupResolver } from '@hookform/resolvers/yup';
+import * as Yup from 'yup';
+import { Link, useNavigate, useLocation } from 'react-router';
 import { useAuth } from '../../provider/AuthContextProvider';
+import { BankOutlined } from '@ant-design/icons';
+
+const { Title, Text } = Typography;
+
+const loginSchema = Yup.object({
+  email: Yup.string()
+    .email('Invalid email address')
+    .required('Email is required'),
+  password: Yup.string()
+    .min(6, 'Password must be at least 6 characters')
+    .required('Password is required'),
+});
 
 function Login() {
   const { login } = useAuth();
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  const from = location.state?.from || '/';
 
   const {
     control,
@@ -12,6 +30,7 @@ function Login() {
     formState: { errors, isSubmitting },
     setError,
   } = useForm({
+    resolver: yupResolver(loginSchema),
     defaultValues: {
       email: '',
       password: '',
@@ -21,6 +40,7 @@ function Login() {
   const onSubmit = async (data) => {
     try {
       await login(data.email, data.password);
+      navigate(from, { replace: true });
     } catch (err) {
       setError('root', {
         type: 'manual',
@@ -30,81 +50,99 @@ function Login() {
   };
 
   return (
-    <Form
-      layout="vertical"
-      onFinish={handleSubmit(onSubmit)}
-      style={{ maxWidth: 400, margin: '40px auto' }}
-    >
-      <Title level={3}>Login</Title>
-
-      {errors.root && (
-        <Alert
-          type="error"
-          message={errors.root.message}
-          showIcon
-          style={{ marginBottom: 16 }}
-        />
-      )}
-
-      {/* Email */}
-      <Form.Item
-        label="Email"
-        validateStatus={errors.email ? 'error' : ''}
-        help={errors.email?.message}
+    <div style={{
+      minHeight: '100vh',
+      display: 'flex',
+      justifyContent: 'center',
+      alignItems: 'center',
+      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      padding: 24,
+    }}>
+      <Card
+        style={{
+          width: 400,
+          borderRadius: 8,
+          boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+        }}
       >
-        <Controller
-          name="email"
-          control={control}
-          rules={{
-            required: 'Email is required',
-            pattern: {
-              value: /^\S+@\S+$/i,
-              message: 'Invalid email address',
-            },
-          }}
-          render={({ field }) => (
-            <Input {...field} placeholder="Enter your email" />
-          )}
-        />
-      </Form.Item>
+        <div style={{ textAlign: 'center', marginBottom: 24 }}>
+          <BankOutlined style={{ fontSize: 48, color: '#1890ff' }} />
+          <Title level={2} style={{ margin: '16px 0 8px' }}>Welcome Back</Title>
+          <Text type="secondary">Sign in to your account</Text>
+        </div>
 
-      {/* Password */}
-      <Form.Item
-        label="Password"
-        validateStatus={errors.password ? 'error' : ''}
-        help={errors.password?.message}
-      >
-        <Controller
-          name="password"
-          control={control}
-          rules={{
-            required: 'Password is required',
-            minLength: {
-              value: 6,
-              message: 'Password must be at least 6 characters',
-            },
-          }}
-          render={({ field }) => (
-            <Input.Password {...field} placeholder="Enter your password" />
-          )}
-        />
-      </Form.Item>
+        {errors.root && (
+          <Alert
+            type="error"
+            message={errors.root.message}
+            showIcon
+            style={{ marginBottom: 16 }}
+          />
+        )}
 
-      <Button
-        type="primary"
-        htmlType="submit"
-        loading={isSubmitting}
-        block
-        size="large"
-      >
-        Login
-      </Button>
+        <Form layout="vertical" onFinish={handleSubmit(onSubmit)}>
+          <Form.Item
+            label="Email"
+            validateStatus={errors.email ? 'error' : ''}
+            help={errors.email?.message}
+          >
+            <Controller
+              name="email"
+              control={control}
+              render={({ field }) => (
+                <Input {...field} placeholder="Enter your email" size="large" />
+              )}
+            />
+          </Form.Item>
 
-      <Text type="secondary" style={{ display: 'block', marginTop: 12 }}>
-        Test accounts: admin@test.com / password OR user@test.com / password
-      </Text>
-    </Form>
+          <Form.Item
+            label="Password"
+            validateStatus={errors.password ? 'error' : ''}
+            help={errors.password?.message}
+          >
+            <Controller
+              name="password"
+              control={control}
+              render={({ field }) => (
+                <Input.Password {...field} placeholder="Enter your password" size="large" />
+              )}
+            />
+          </Form.Item>
+
+          <Button
+            type="primary"
+            htmlType="submit"
+            loading={isSubmitting}
+            block
+            size="large"
+            style={{ marginTop: 8 }}
+          >
+            Sign In
+          </Button>
+        </Form>
+
+        <div style={{ textAlign: 'center', marginTop: 24 }}>
+          <Text type="secondary">
+            Don't have an account? <Link to="/signup">Sign up</Link>
+          </Text>
+        </div>
+
+        <div style={{
+          textAlign: 'center',
+          marginTop: 16,
+          padding: 12,
+          background: '#f5f5f5',
+          borderRadius: 4,
+        }}>
+          <Text type="secondary" style={{ fontSize: 12 }}>
+            Test accounts:<br />
+            admin@test.com / password<br />
+            user@test.com / password
+          </Text>
+        </div>
+      </Card>
+    </div>
   );
 }
 
-export default Login
+export default Login;
