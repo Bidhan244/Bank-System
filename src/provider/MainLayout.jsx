@@ -8,7 +8,7 @@ import {
   FileTextOutlined,
   UserOutlined,
   LogoutOutlined,
-  BankOutlined,
+ DollarOutlined ,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
 } from '@ant-design/icons';
@@ -119,12 +119,12 @@ export default function MainLayout() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          borderBottom: '1px solid rgba(255,255,255,0.1)'
+          borderBottom: '1px solid rgba(0, 0, 0, 0.1)'
         }}>
-          <BankOutlined style={{ fontSize: 24, color: '#fff' }} />
+          <DollarOutlined  style={{ fontSize: 24, color: '#ffd000' }} />
           {!collapsed && (
-            <Text strong style={{ color: '#fff', marginLeft: 8, fontSize: 16 }}>
-              MyBank
+            <Text strong style={{ color: '#ffd000', marginLeft: 8, fontSize: 16 }}>
+             BIDHAN
             </Text>
           )}
         </div>
@@ -140,11 +140,11 @@ export default function MainLayout() {
       <Layout style={{ marginLeft: collapsed ? 80 : 200, transition: 'margin-left 0.2s' }}>
         <Header style={{
           padding: '0 24px',
-          background: '#fff',
+          background: '#ffd000',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          boxShadow: '0 1px 4px rgba(0,21,41,.08)',
+          boxShadow: '0 1px 4px rgba(0, 0, 0, 0.08)',
           position: 'sticky',
           top: 0,
           zIndex: 1,
@@ -171,8 +171,8 @@ export default function MainLayout() {
           <Outlet />
         </Content>
 
-        <Footer style={{ textAlign: 'center', background: '#f0f2f5' }}>
-          MyBank App - Secure Banking Made Simple
+        <Footer style={{ textAlign: 'center', background: '#ffd000' }}>
+          BIDHAN App - One Drop Today Is Ocean Of The Future
         </Footer>
       </Layout>
     </Layout>

@@ -4,7 +4,7 @@ import * as Yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { Link, useNavigate } from 'react-router';
 import { useAuth } from '../../provider/AuthContextProvider';
-import { BankOutlined } from '@ant-design/icons';
+import { DollarOutlined } from '@ant-design/icons';
 
 const { Title, Text } = Typography;
 
@@ -84,7 +84,7 @@ function Signup() {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      background: 'linear-gradient(135deg, #f1efdf 0%, #ffd000 100%)',
       padding: 24,
     }}>
       <Card
@@ -95,9 +95,9 @@ function Signup() {
         }}
       >
         <div style={{ textAlign: 'center', marginBottom: 24 }}>
-          <BankOutlined style={{ fontSize: 48, color: '#1890ff' }} />
+          <DollarOutlined style={{ fontSize: 48, color: '#ffd000' }} />
           <Title level={2} style={{ margin: '16px 0 8px' }}>Create Account</Title>
-          <Text type="secondary">Join MyBank today</Text>
+          <Text type="secondary">Protect Your Money From Yourself And Save It On BIDHAN</Text>
         </div>
 
         {errors.root && (
@@ -217,7 +217,7 @@ function Signup() {
             size="large"
             loading={isSubmitting}
           >
-            Create Account
+            Create New Account
           </Button>
         </Form>
 

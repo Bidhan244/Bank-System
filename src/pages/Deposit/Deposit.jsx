@@ -101,10 +101,10 @@ function Deposit() {
       <Text type="secondary">Add money to your account</Text>
 
       <Card style={{ marginTop: 24, maxWidth: 500 }}>
-        <div style={{ marginBottom: 24, padding: 16, background: '#f5f5f5', borderRadius: 8 }}>
+        <div style={{ marginBottom: 24, padding: 16, background: '#ffd000', borderRadius: 8 }}>
           <Text type="secondary">Current Balance</Text>
           <div>
-            <WalletOutlined style={{ marginRight: 8, color: '#1890ff' }} />
+            <WalletOutlined style={{ marginRight: 8, color: '#000000' }} />
             <Text strong style={{ fontSize: 24 }}>${(account?.balance || 0).toLocaleString()}</Text>
           </div>
         </div>

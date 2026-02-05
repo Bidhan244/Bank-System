@@ -110,10 +110,10 @@ function Withdraw() {
       <Text type="secondary">Withdraw money from your account</Text>
 
       <Card style={{ marginTop: 24, maxWidth: 500 }}>
-        <div style={{ marginBottom: 24, padding: 16, background: '#f5f5f5', borderRadius: 8 }}>
-          <Text type="secondary">Available Balance</Text>
+        <div style={{ marginBottom: 24, padding: 16, background: '#ffd000', borderRadius: 8 }}>
+          <Text type="secondary">Current Balance</Text>
           <div>
-            <WalletOutlined style={{ marginRight: 8, color: '#1890ff' }} />
+            <WalletOutlined style={{ marginRight: 8, color: '#000000' }} />
             <Text strong style={{ fontSize: 24 }}>${currentBalance.toLocaleString()}</Text>
           </div>
         </div>
@@ -122,7 +122,7 @@ function Withdraw() {
           <Alert
             type="warning"
             message="Insufficient Balance"
-            description="You don't have any funds to withdraw. Please make a deposit first."
+            description="You don't have enough funds to withdraw. Please make a deposit first."
             showIcon
             icon={<ExclamationCircleOutlined />}
             style={{ marginBottom: 16 }}
@@ -185,7 +185,7 @@ function Withdraw() {
           </Form.Item>
 
           {amount && amount <= currentBalance && (
-            <div style={{ marginBottom: 16, padding: 12, background: '#f0f5ff', borderRadius: 4 }}>
+            <div style={{ marginBottom: 16, padding: 12, background: '#ffd999', borderRadius: 4 }}>
               <Text type="secondary">Balance after withdrawal: </Text>
               <Text strong>${(currentBalance - amount).toLocaleString()}</Text>
             </div>

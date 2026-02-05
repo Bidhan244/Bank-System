@@ -102,7 +102,7 @@ function Home() {
               precision={2}
               prefix={<WalletOutlined />}
               suffix="USD"
-              valueStyle={{ color: '#1890ff', fontSize: 28 }}
+              valueStyle={{ color: '#ffd000', fontSize: 28 }}
             />
             <Text type="secondary">Account: {account?.accountNumber}</Text>
           </Card>
@@ -117,12 +117,15 @@ function Home() {
                   type="primary"
                   icon={<PlusOutlined />}
                   onClick={() => navigate('/deposit')}
+                  // onClick={() =>}
                 >
                   Deposit
                 </Button>
                 <Button
                   icon={<MinusOutlined />}
+                  
                   onClick={() => navigate('/withdraw')}
+                  
                 >
                   Withdraw
                 </Button>

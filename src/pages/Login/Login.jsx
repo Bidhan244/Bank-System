@@ -4,7 +4,8 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as Yup from 'yup';
 import { Link, useNavigate, useLocation } from 'react-router';
 import { useAuth } from '../../provider/AuthContextProvider';
-import { BankOutlined } from '@ant-design/icons';
+import { DollarOutlined  } from '@ant-design/icons';
+
 
 const { Title, Text } = Typography;
 
@@ -55,18 +56,18 @@ function Login() {
       display: 'flex',
       justifyContent: 'center',
       alignItems: 'center',
-      background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+      background: 'linear-gradient(135deg, #f1efdf 0%, #ffd000 100%)',
       padding: 24,
     }}>
       <Card
         style={{
           width: 400,
           borderRadius: 8,
-          boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+          boxShadow: '0 4px 12px rgba(6, 6, 6, 0.15)',
         }}
       >
         <div style={{ textAlign: 'center', marginBottom: 24 }}>
-          <BankOutlined style={{ fontSize: 48, color: '#1890ff' }} />
+          <DollarOutlined style={{ fontSize: 48, color: '#ffd000' }} />
           <Title level={2} style={{ margin: '16px 0 8px' }}>Welcome Back</Title>
           <Text type="secondary">Sign in to your account</Text>
         </div>
@@ -90,7 +91,7 @@ function Login() {
               name="email"
               control={control}
               render={({ field }) => (
-                <Input {...field} placeholder="Enter your email" size="large" />
+                <Input {...field} placeholder="Enter your email" size="large"  />
               )}
             />
           </Form.Item>
@@ -104,7 +105,8 @@ function Login() {
               name="password"
               control={control}
               render={({ field }) => (
-                <Input.Password {...field} placeholder="Enter your password" size="large" />
+                <Input.Password {...field} placeholder="Enter your password" size="large"
+                  />
               )}
             />
           </Form.Item>
@@ -116,6 +118,7 @@ function Login() {
             block
             size="large"
             style={{ marginTop: 8 }}
+            
           >
             Sign In
           </Button>
@@ -131,13 +134,14 @@ function Login() {
           textAlign: 'center',
           marginTop: 16,
           padding: 12,
-          background: '#f5f5f5',
+          background: '#ffd999',
           borderRadius: 4,
         }}>
           <Text type="secondary" style={{ fontSize: 12 }}>
             Test accounts:<br />
             admin@test.com / password<br />
-            user@test.com / password
+            user@test.com / password<br/>
+            Bidhan@gmail.com / password
           </Text>
         </div>
       </Card>

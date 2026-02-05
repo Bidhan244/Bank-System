@@ -3,7 +3,7 @@
   line-height: 1.5;
   font-weight: 400;
   color: #213547;
-  background-color: #f0f2f5;
+  background-color: #dbdcda;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -28,10 +28,10 @@ body {
 
 a {
   font-weight: 500;
-  color: #1890ff;
+  color: #3acbec;
   text-decoration: none;
 }
 
 a:hover {
-  color: #40a9ff;
+  color: #fff540;
 }
